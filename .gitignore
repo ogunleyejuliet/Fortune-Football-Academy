@@ -1,0 +1,44 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Build output
+dist/
+build/
+
+# TypeScript
+*.tsbuildinfo
+
+# Deployment
+.vercel/
+
+# Testing and coverage
+coverage/
+playwright-report/
+test-results/
+
+# Logs
+*.log
+
+# Private academy data and database backups
+/private-data/
+*.dump
+*.sql.gz
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
