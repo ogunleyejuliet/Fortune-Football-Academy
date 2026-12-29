@@ -1,0 +1,68 @@
+import {generate} from './tokens.mjs';
+import {readFileSync, writeFileSync, mkdtempSync, mkdirSync, cpSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+
+const base = new URL('../',import.meta.url);
+const read = file => JSON.parse(readFileSync(new URL('design-tokens/'+file+'.json',base),'utf8'));
+const d = read('design-tokens'), c = read('components').components;
+const css = generate();
+assert.equal(css,generate());
+assert.match(css,/--buttons-primary-background: var\(--color-primary\);/);
+assert.match(css,/--color-primary: var\(--primary-40\);/);
+assert.match(css,/--color-primary: var\(--primary-80\);/);
+assert.match(css,/--cards-elevation-raised: var\(--ffa-soft-shadow\);/);
+assert.match(css,/--tables-cell-font-size: var\(--type-body-sm-font-size\);/);
+const palette = d.primitives['color palettes'].primary;
+const original = palette.primary40.value;
+const replacement = original === '#123456ff' ? '#654321ff' : '#123456ff';
+palette.primary40.value = replacement;
+const changed = generate(d,c);
+function button(text) {
+  const lookup = name => {
+    const value = text.split('--'+name+': ')[1].split(';')[0];
+    return value.startsWith('var(') ? lookup(value.slice(6,-1)) : value;
+  };
+  return lookup('buttons-primary-background');
+}
+assert.notEqual(button(css),button(changed));
+assert.equal(button(changed),replacement.slice(0,7));
+assert.equal(changed.replace('--primary-40: '+button(changed), '--primary-40: '+button(css)),css);
+d['color roles']['color light'].primary.value = replacement;
+assert.throws(()=>generate(d,c));
+c.buttons.light.primary.background.value = '{primitives.color palettes.primary.primary40}';
+assert.throws(()=>generate(read('design-tokens'),c), /colour role/);
+const temp = mkdtempSync(join(tmpdir(),'ffa-tokens-'));
+try {
+  mkdirSync(join(temp,'scripts'));
+  for (const path of ['design-tokens','scripts/tokens.mjs']) {
+    cpSync(new URL(path,base),join(temp,path),{recursive:true});
+  }
+  const run = (...args) => spawnSync(process.execPath,['scripts/tokens.mjs',...args],{cwd:temp});
+  const out = join(temp,'styles','tokens.css');
+  assert.equal(run().status,0);
+  assert.equal(readFileSync(out,'utf8'),css);
+  assert.equal(run().status,0);
+  assert.equal(readFileSync(out,'utf8'),css);
+  assert.equal(run('--check').status,0);
+  writeFileSync(out,css+'/* manual edit */');
+  assert.notEqual(run('--check').status,0);
+  assert.equal(readFileSync(out,'utf8'),css+'/* manual edit */');
+} finally {
+  rmSync(temp,{recursive:true,force:true});
+}
+console.log('Passed generation, aliases, primitive propagation, repeatability and drift checks.');
+
+const ui = readFileSync(new URL('styles/ffa.css',base),'utf8');
+assert.doesNotMatch(ui,/#[0-9a-f]{3,8}\b|(?:rgba?|hsla?|oklch)\(/i);
+for (const [,name] of ui.matchAll(/var\(--([\w-]+)\)/g)) {
+  assert(css.includes('--'+name+': '),'Missing variable '+name);
+  assert(!/^(?:key-|[a-z-]+-\d+$)/.test(name) || name.startsWith('spacing-'),'Palette in UI: '+name);
+}
+for (const [,name] of css.matchAll(/--(color-[\w-]+): /g)) {
+  assert(!css.includes('--'+name+': #'),'Flattened colour '+name);
+}
+console.log('Style references verified.');
+
