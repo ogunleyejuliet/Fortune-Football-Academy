@@ -1,0 +1,31 @@
+:root {
+  --ffa-navy: #10285C;
+  --ffa-sunshine: #FFCB05;
+  --ffa-sky: #C9DDFF;
+  --ffa-white: #FFFFFF;
+  --ffa-midnight: #07152F;
+  --ffa-frost: #F8FAFF;
+  --ffa-keeper: #FF721B;
+  --ffa-canvas: #F8FAFF;
+  --ffa-surface: #FFFFFF;
+  --ffa-text: #07152F;
+  --ffa-heading: #10285C;
+  --ffa-action: #10285C;
+  --ffa-on-action: #FFFFFF;
+  --ffa-highlight: #FFCB05;
+  --ffa-on-highlight: #10285C;
+  --ffa-info: #C9DDFF;
+  --ffa-on-info: #10285C;
+}
+[data-theme="dark"] {
+  --ffa-canvas: #07152F;
+  --ffa-surface: #10285C;
+  --ffa-text: #FFFFFF;
+  --ffa-heading: #FFFFFF;
+  --ffa-action: #FFCB05;
+  --ffa-on-action: #10285C;
+  --ffa-highlight: #C9DDFF;
+  --ffa-on-highlight: #07152F;
+  --ffa-info: #10285C;
+  --ffa-on-info: #C9DDFF;
+}

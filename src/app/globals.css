@@ -1,0 +1,103 @@
+@import "../../styles/tokens.css";
+@import "../../styles/ffa.css";
+
+/* Bind all typography font-family tokens to the Plus Jakarta Sans instance loaded by next/font/google. */
+html:root {
+  --type-display-lg-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --type-display-md-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --type-display-sm-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --type-heading-lg-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --type-heading-md-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --type-heading-sm-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --type-body-lg-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --type-body-md-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --type-body-sm-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --type-label-lg-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --type-label-md-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --type-label-sm-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  --type-caption-font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+.ffa-foundation-main {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-24) var(--spacing-16);
+}
+
+.ffa-foundation-content {
+  width: 100%;
+  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-16);
+}
+
+.ffa-foundation-logo-wrap {
+  padding-block: var(--spacing-12);
+}
+
+.ffa-foundation-logo {
+  display: block;
+  width: min(100%, 264px);
+  min-width: 240px;
+  max-width: 100%;
+  height: auto;
+}
+
+.ffa-foundation-logo-dark {
+  display: none;
+}
+
+html[data-theme="dark"] .ffa-foundation-logo-light {
+  display: none;
+}
+
+html[data-theme="dark"] .ffa-foundation-logo-dark {
+  display: block;
+}
+
+.ffa-foundation-title {
+  margin: 0;
+  color: var(--color-on-background);
+  font-family: var(--type-heading-lg-font-family);
+  font-size: var(--type-heading-lg-font-size);
+  font-weight: var(--type-heading-lg-font-weight);
+  line-height: var(--type-heading-lg-line-height);
+  letter-spacing: var(--type-heading-lg-letter-spacing);
+}
+
+.ffa-foundation-tagline {
+  margin: 0;
+  color: var(--color-on-background);
+  font-family: var(--type-body-lg-font-family);
+  font-size: var(--type-body-lg-font-size);
+  font-weight: var(--type-body-lg-font-weight);
+  line-height: var(--type-body-lg-line-height);
+  letter-spacing: var(--type-body-lg-letter-spacing);
+}
+
+.ffa-foundation-status {
+  margin: 0;
+  color: var(--color-on-surface-variant);
+  font-family: var(--type-body-md-font-family);
+  font-size: var(--type-body-md-font-size);
+  font-weight: var(--type-body-md-font-weight);
+  line-height: var(--type-body-md-line-height);
+  letter-spacing: var(--type-body-md-letter-spacing);
+}

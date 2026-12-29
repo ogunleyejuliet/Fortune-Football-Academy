@@ -1,0 +1,40 @@
+{
+  "name": "fortune-football-academy",
+  "version": "1.0.0",
+  "description": "\\# Fortune Football Academy (FFA)",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "tokens": "node scripts/tokens.mjs",
+    "tokens:check": "node scripts/tokens.mjs --check",
+    "tokens:test": "node scripts/tokens.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ogunleyejuliet/Fortune-Football-Academy.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/ogunleyejuliet/Fortune-Football-Academy/issues"
+  },
+  "homepage": "https://github.com/ogunleyejuliet/Fortune-Football-Academy#readme",
+  "private": true,
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}

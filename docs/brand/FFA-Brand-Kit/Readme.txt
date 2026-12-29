@@ -1,0 +1,2 @@
+Fortune Football Academy | Brand concept
+Use PNG for everyday placement. Import SVG files into Figma to customise text. Install Arial and Impact first. The Fortune wordmark and badge are vector paths. Campaign.jpg is AI-generated. Replace sample names and session details before use. Shirt drawings are concepts for a supplier to sample.

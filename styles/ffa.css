@@ -1,0 +1,43 @@
+/* Import after tokens.css. These rules are shared across themes. */
+body {
+  background: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--type-body-md-font-family);
+  font-size: var(--type-body-md-font-size);
+  font-weight: var(--type-body-md-font-weight);
+  letter-spacing: var(--type-body-md-letter-spacing);
+  line-height: var(--type-body-md-line-height);
+}
+
+.ffa-button-primary {
+  color: var(--buttons-primary-foreground);
+  background-color: var(--buttons-primary-background);
+  border: none;
+  border-radius: var(--buttons-radius);
+  min-height: var(--buttons-spacing-min-height);
+  padding: var(--buttons-spacing-padding-block) var(--buttons-spacing-padding-inline);
+  font-family: var(--buttons-label-font-family);
+  font-size: var(--buttons-label-font-size);
+  font-weight: var(--buttons-label-font-weight);
+  line-height: var(--buttons-label-line-height);
+  letter-spacing: var(--buttons-label-letter-spacing);
+  box-shadow: var(--buttons-elevation-raised);
+  transition: background-color var(--buttons-motion-duration) var(--buttons-motion-easing);
+}
+.ffa-button-primary:enabled:hover {
+  color: var(--buttons-hover-foreground);
+  background-color: var(--buttons-hover-background);
+}
+.ffa-button-primary:enabled:active {
+  color: var(--buttons-pressed-foreground);
+  background-color: var(--buttons-pressed-background);
+}
+.ffa-button-primary:focus-visible {
+  outline: var(--buttons-border-width-focus-ring) solid var(--buttons-focus-ring);
+  outline-offset: var(--spacing-4);
+}
+.ffa-button-primary:disabled {
+  color: var(--buttons-disabled-foreground);
+  background-color: var(--buttons-disabled-background);
+  box-shadow: none;
+}
