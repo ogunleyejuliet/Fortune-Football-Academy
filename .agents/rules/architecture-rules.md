@@ -5,7 +5,7 @@ description: "Use for service ownership, the desktop adapter, public caching, ro
 
 # Application boundaries
 
-FFA_PRD_v4.1.md | Sections 5, 8, 9, 10, 15, 17
+FFA_PRD_v4.2.md | Sections 5, 8, 9, 10, 15, 17 and 18
 
 1. Keep one Next.js application for public, guardian and staff routes. Run the worker from the same codebase. Use a separate local Node adapter for Claude Desktop.  
    **Why** The local client and hosted application serve different entry points.
@@ -25,14 +25,17 @@ FFA_PRD_v4.1.md | Sections 5, 8, 9, 10, 15, 17
 6. Keep combined web and worker pool limits below the approved database limit. Reserve the agreed space for administration. Ask for the budget if absent.  
    **Why** A worker burst must not exhaust the connections needed for recovery.
 
-7. Enforce section 5 across screens, tools, APIs, imports, jobs and reports. Select a signed version for each required decision by scope and date. Hold only the affected operation when evidence conflicts or is missing.  
-   **Why** A public page or enabled menu cannot authorise a live workflow.
+7. Use section 5 and section 18 to release each producer with its recipient queue, authorised detail and return path. Disable unavailable operations at each entry point.  
+   **Why** A visible link or worker can otherwise trigger unfinished work.
 
-8. Bind each command and job to its original writer version. Lock the workflow control during a write. Reject paused or stale work without effects. Reconcile pending work before authorised restart.  
+8. For supervised cutover bind writes and jobs to the original workflow epoch. Lock the control row. Reject paused or stale writes with 409. Reconcile outstanding work before an authorised restart.  
    **Why** A delayed request can outlive the release that created it.
 
 9. Cache only published public revisions. On withdrawal or expiry remove affected page, listing, metadata and cached results, including direct links.  
    **Why** A hidden navigation link can still leave an old rate accessible.
 
-10. Separate the demo, public publication and live pilot controls. Keep staff MCP and public intake disabled in the restricted pilot.  
-   **Why** A successful demonstration cannot extend the pilot allowlist.
+10. Separate synthetic demonstrations, public publishing and live operations. Gate live workflows on the applicable section 17 evidence.  
+   **Why** A working demonstration grants no authority to process real records.
+
+11. Use App Router, strict TypeScript and server rendering for protected requests. Limit client code to interaction such as form state and scanning.  
+   **Why** Protected decisions need a trusted server boundary.

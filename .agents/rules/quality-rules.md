@@ -5,7 +5,7 @@ description: "Use for test design, Brief Three evidence, assessment, release gat
 
 # Acceptance and release evidence
 
-FFA_PRD_v4.1.md | Sections 5, 12, 14, 17, 18 and Appendices A and B
+FFA_PRD_v4.2.md | Sections 5, 12, 14, 17 and 18 plus Appendices A to D
 
 1. Map each change to the applicable requirement, decision and acceptance case. Record expected behaviour, observed behaviour and evidence.  
    **Why** A working screen alone cannot prove that the underlying operation is correct.
@@ -13,7 +13,7 @@ FFA_PRD_v4.1.md | Sections 5, 12, 14, 17, 18 and Appendices A and B
 2. Report passed, failed, pending and deferred separately. Record the blocker for pending tests and the approved scope reason for deferrals. Never report an unexecuted test as passed.  
    **Why** A blocked check cannot count as release evidence.
 
-3. Require QA-14, QA-26, QA-31, WEB-01 to WEB-03 and MCP-01 to MCP-14 for V1 alongside the original applicable cases. Keep demonstration results separate from pilot measurements.  
+3. Map Appendix C entries to J01 through J15. Check entry, primary action, interruption, return and disabled-feature fallback. Cover U01 to U25 and the 24 Appendix D findings. Use WEB-01 to WEB-03 and MCP-01 to MCP-14 in Appendix A.  
    **Why** A passing retrieval test does not prove tool safety or live readiness.
 
 4. Use section 12 for scan speed and visible recovery. Use signed D09 values for restore time and acceptable data loss. Record missing limits as pending.  
@@ -34,7 +34,7 @@ FFA_PRD_v4.1.md | Sections 5, 12, 14, 17, 18 and Appendices A and B
 9. After a critical failure, require regression evidence and another observed cycle without critical errors for the affected workflow.  
    **Why** Correcting one record does not prove the cause is fixed.
 
-10. Check the backend evidence before MCP work. Require at least 50 distinct synthetic customers and 200 distinct orders, migration output and inspector evidence from the developer.  
+10. Require developer evidence of migration, inspection, at least 50 distinct synthetic guardian customers and 200 actual synthetic membership purchases or renewals before MCP work. Exclude retries.  
    **Why** A tiny fixture set or repeated payment attempts can hide matching errors.
 
 11. Use the same 15 Appendix A requests before and after tuning. Record expected and actual first calls, extra calls, revised descriptions, both scores and method in `evidence/routing-table.md`. Count misses separately from permission outcomes.  
@@ -48,3 +48,12 @@ FFA_PRD_v4.1.md | Sections 5, 12, 14, 17, 18 and Appendices A and B
 
 14. Apply Appendix B to discovery, named docs, threat derivations, Git history, hardening, hosting, README and all five submission items. Record D27 uncertainties. Never claim live approval from a demo.  
    **Why** The assessor must be able to reproduce the stated results.
+
+15. Require evidence of Paystack replay, two siblings with different dates, full groups during payment, one last place contested, late renewal after a miss versus attendance, cancellation, re-entry and lost credentials.  
+   **Why** These cases cross service boundaries and expose conflicting state changes.
+
+16. Check cited, unsupported, stale and restricted questions plus provider outage. Separate retrieval outcomes from staff tool routing scores.  
+   **Why** One evaluation cannot establish the accuracy of both systems.
+
+17. Validate design token generation, aliases, drift, themes and critical responsive journeys against section 8. Inspect the rendered font and keyboard behaviour.  
+   **Why** A correct generated stylesheet does not establish what a user sees.

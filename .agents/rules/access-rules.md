@@ -5,12 +5,12 @@ description: "Use for tool permissions, scoped records, guardian links, staff as
 
 # Who can see or change FFA records
 
-FFA_PRD_v4.1.md | Sections 3, 6, 7, 11, 17
+FFA_PRD_v4.2.md | Sections 3, 4, 6, 11 and 17
 
 1. Deny protected operations by default. Check the active duty for staff or the verified relationship for guardians. Check resource state, scope, purpose and permitted fields for either actor.  
    **Why** Staff and families establish authority differently.
 
-2. Allow administrators to handle admissions, links, placement and cards. Require finance authority for financial actions.  
+2. Allow administration to manage admissions, registration offers, family verification, placements and cards. Reserve money corrections for finance proposals and independent decisions.  
    **Why** Admission duties do not prove payment authority.
 
 3. Limit finance to billing, verification, allocation, reconciliation and review flags. Deny changes to admissions, assignments and attendance under that duty.  
@@ -19,13 +19,13 @@ FFA_PRD_v4.1.md | Sections 3, 6, 7, 11, 17
 4. Show reception only the identity, assignment, eligibility and visit details it needs. Hide debt amounts. Deny plan changes and extra grace.  
    **Why** Reception resolves attendance without managing family finances.
 
-5. Restrict coaches to currently assigned groups and permitted attendance. Route discrepancies to administration.  
+5. Limit coaches to current groups and assigned assessments. Restrict private notes to their authorised scope. Release only reviewed feedback.  
    **Why** A past assignment cannot justify access to another roster.
 
-6. Allow guardians to view verified linked children and authorised invoices. An authorised payer may start checkout. Guardians cannot create their own links, certify receipt of funds or edit coverage.  
+6. Allow one verified guardian per player and multiple children per guardian. Check each link separately. Never let a guardian certify payment, link a child directly or edit coverage.  
    **Why** Starting checkout does not establish settlement.
 
-7. Require payer entitlement and current rights to every child on a combined receipt. Withhold the entire document when any line fails.  
+7. For B01 to B06 check payer authority on every line, attempt and download. Use the specific pre-login grant for registration. Require current family rights to every linked child on combined family receipts. Withhold the whole document if any check fails.  
    **Why** One child's access must not expose a sibling's finances.
 
 8. Require an explicit export permission and limit fields to the permitted scope. Recheck permission on each saved link and download.  
@@ -37,14 +37,23 @@ FFA_PRD_v4.1.md | Sections 3, 6, 7, 11, 17
 10. Compare verified staff identities across all accounts. Reject self-approval and self-granted access. Hold requests if either identity is uncertain or the second reviewer is unavailable.  
    **Why** Two accounts can belong to one employee.
 
-11. Allow public visitors to read published content and submit enabled enquiries. Deny family lookup, admission history and staff tools. Guardians have no staff tools through a guardian link. Players have no V1 login.  
+11. Visitors can read published information and enquire. W10 permits only the linked enquiry status, interest, next step and contact details. It cannot reveal family records or authorise payment. Players have no login.  
    **Why** An enquiry or family link grants no staff authority.
 
-12. Apply section 6 demo grants per call. T01, T05, T07 and T08 require a scoped administrator. T02 permits scoped administration, reception or the currently assigned coach. T03 and T06 require finance.  
+12. Require a director grant for individual MCP access. T01, T05, T07 and T08 require a scoped administrator. T02 permits scoped administration, reception or the assigned coach. T03 and T06 require finance.  
    **Why** The same staff account can have different authority for each operation.
 
-13. Restrict T04 to the scoped requester or assigned reviewer. Allow T09 only to the original requester with current execution authority. Require an action-specific grant for the human reviewer. Recheck both grants at execution.  
+13. Restrict T04 to the scoped requester or assigned reviewer. An authorised independent administrator or director reviews proposals. Only the original requester with current execution authority may use T09. Recheck both grants before a new effect.  
    **Why** Review, inspection and execution are different permissions.
 
-14. Require a publisher distinct from the author. Check D08, D10, D16 and D26 before live publication. Keep publication authority separate from access to player records.  
+14. Require approved public content and recorded media permission. Keep publication authority separate from access to children. Apply D10, D18 and D26.  
    **Why** An editorial grant cannot justify disclosing family information.
+
+15. Combine current staff duties in one dashboard. Check the exact operation under the relevant duty. Keep staff and guardian logins and email addresses separate.  
+   **Why** A staff member may also be a parent.
+
+16. Allow administrators or directors to invite staff. Apply independent privilege and finance decisions in D03. Never send these cases to T09.  
+   **Why** A review queue contains several kinds of decision.
+
+17. Restrict announcements to authorised audiences. Coaches can target only current assigned groups. Keep recipient lists private.  
+   **Why** A group notice must not expose guardian contact details.

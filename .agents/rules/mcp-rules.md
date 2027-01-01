@@ -5,7 +5,7 @@ description: "Use for Claude Desktop, MCPB, staff tools T01 to T09, proposals, h
 
 # Staff tools and human approval
 
-FFA_PRD_v4.1.md | Sections 3, 6 to 11, 13 to 15, 17, 18 and Appendices A and B
+FFA_PRD_v4.2.md | Sections 3, 6 to 11, 13 to 15, 17, 18 and Appendices A and B
 
 1. Expose only the nine section 6 contracts below. Keep their names, required arguments and tier boundaries aligned with `docs/tools.md`. Resolve conflicts before implementation.  
    **Why** An extra tool can create a path around review.
@@ -22,19 +22,19 @@ FFA_PRD_v4.1.md | Sections 3, 6 to 11, 13 to 15, 17, 18 and Appendices A and B
 5. For T07 resolve one existing draft. For T08 resolve one session, cancellation reason and effective time. Bind the preview to the intended recipients, content, affected count and target versions.  
    **Why** Reviewing one version cannot authorise a different effect.
 
-6. Create a PENDING proposal and stop. Return its ID, preview, creation time and expiry. Only proposal, audit and retry records may change. Follow `api-rules.md` on replay.  
-   **Why** A proposed action must leave the business record and delivery queue unchanged.
+6. Create a pending proposal and stop. Return ID, preview, creation and expiry. Allow only proposal, audit and retry records for the requested operation. Route review notices separately. Never enqueue the proposed family communication.  
+   **Why** A reviewer needs a task while the proposed business effect must remain unchanged.
 
-7. Take Approve or Reject only through a separate authenticated FFA review action. Bind the decision to the expected revision. Capture the human decision time. Keep approvals outside MCP.  
-   **Why** The model can repeat a claim of consent but cannot supply the human decision.
+7. Accept approval, rejection or return for correction only in an authenticated FFA review of the exact revision. Record reviewer and time. Rejection requires a predefined reason. Return closes the revision. Never allow an edit during review.  
+   **Why** A model claim or altered preview cannot establish independent consent.
 
-8. For synthetic tests use the provisional 15-minute window from creation. Approval never restarts it. Refuse at or after expiry. Require D25 before live use.  
-   **Why** A reviewer can work from an outdated preview. The demo duration is not signed policy.
+8. Use a 15-minute demo window from creation. Approval never restarts it. Refuse new execution at or after expiry. Require D25 for live settings.  
+   **Why** An old preview may no longer be accurate.
 
-9. Allow T09 only the proposal ID. Lock the proposal. Return an existing permitted execution receipt without a second effect. For a new execution require APPROVED status and the checks in section 7.  
-   **Why** Two simultaneous confirmations must not produce two operations.
+9. T09 takes only proposalId. After current access checks lock the proposal. Return an existing authorised execution receipt even after expiry. Otherwise require approval of this exact revision and every section 7 check.  
+   **Why** A lost reply must not trigger a second execution.
 
-10. Recompute the proposed effect using current server records. Invalidate a changed recipient, template, message, renewal, session or roster. Require a fresh proposal and review after rejection, expiry or invalidation.  
+10. Recompute the proposed effect from current records. Invalidate changed recipients, drafts, templates, renewals, sessions, visits or rosters. Require a fresh ID and review after rejection, return, expiry or invalidation.  
    **Why** A new payment or visit can make the approved operation unsafe.
 
 11. Apply `attendance-rules.md` for session effects, `integration-rules.md` for dispatch and `data-rules.md` for atomic execution. Mark EXECUTED only on commit. Recover an unknown result through T04 using the same ID.  
