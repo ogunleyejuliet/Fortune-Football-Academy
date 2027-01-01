@@ -1,20 +1,20 @@
 ---
 trigger: model_decision
-description: "Use for invoices, Paystack, transfers, sibling allocations, receipts, T03 payment lookups, T06 flags or reconciliation."
+description: "Use for registration offers, invoices, Paystack, sibling allocations, receipts, T03, T06 and finance exceptions."
 ---
 
 # Financial posting and reconciliation
 
-FFA_PRD_v4.1.md | Sections 4, 6, 7, 10, 13, 17
+FFA_PRD_v4.2.md | Sections 4 to 7, 9, 10, 13 and 17
 
-1. Use signed, dated rates for the selected plan. Preserve issued invoice terms. Hold unresolved registration and term charges under D01 and D02.  
-   **Why** Conflicting published prices can cause double billing.
+1. Charge ₦20,000 per child separately from membership. Give registration offers 72 hours. Honour issued membership rates for seven days. Use director-approved dated plans only. Keep reference prices out of live checkout.  
+   **Why** The two invoice types have different validity and consequences.
 
 2. For TDP use the approved upfront or instalment schedule. Never derive instalments by dividing the upfront fee. Reject arbitrary splits.  
    **Why** The approved totals can differ.
 
-3. Record the collector, amount, time and reference for cash. Verify transfers against the approved payment evidence. Keep disputed receipts unverified. Do not accept a screenshot alone.  
-   **Why** A claimed transfer may not have settled.
+3. Accept Paystack only. Exclude cash, manual transfers, POS, uploaded proof and staff certification of settlement.  
+   **Why** Historical collection practices are outside the product.
 
 4. Use Paystack test mode for the capstone. Require D21 before live charges. Never create automatic debits.  
    **Why** Families authorise individual payments.
@@ -22,25 +22,25 @@ FFA_PRD_v4.1.md | Sections 4, 6, 7, 10, 13, 17
 5. Calculate the NGN total in kobo on the server from authorised open invoice revisions. Give each Paystack attempt a unique reference.  
    **Why** A browser can submit a stale amount.
 
-6. Validate callback authenticity and confirm the transaction directly with Paystack. Match reference, amount, currency and successful status. Ignore redirects as proof.  
+6. Verify webhook signatures against the original payload. Confirm directly with Paystack. Match reference, NGN currency, amount and success to the stored attempt. Never trust redirects.  
    **Why** A success page alone cannot establish receipt of funds.
 
-7. Use verified receipt time for payment timeliness. Reconcile uncertain outcomes before suggesting another payment. At posting recheck payer rights, invoice revisions and the placement result.  
-   **Why** A payment can arrive on time even if verification occurs after the hold expires.
+7. Compare authoritative receipt time with invoice expiry. Recheck payer authority and invoice revisions. Honour delayed evidence of timely payment. Preserve late or disputed funds for F05.  
+   **Why** A delayed notification does not mean payment was late.
 
-8. Send verified cash, transfer and Paystack funds through the same posting service. Match the full sum to authorised, unpaid charges for the verified family.  
-   **Why** One charge may attract competing payment attempts.
+8. Offer eligible changes before payment. Reconcile existing attempts before replacing an offer. Retire the old version and issue its replacement together. Old links show status only.  
+   **Why** Overlapping attempts can collect twice.
 
-9. Post all sibling allocations, applicable coverage and one itemised receipt together. Ignore duplicate provider events. If a distinct verified payment cannot settle every line, hold it unmatched without changing coverage or issuing a settlement receipt.  
+9. Match the full sum to authorised lines. Post sibling allocations, separate entitlements and one itemised PDF receipt once. Offer secure download and email. Preserve excess, duplicate or mismatched funds for F05 without partial allocation, settlement receipt or new rights.  
    **Why** A repeated callback and a genuine second payment need different treatment.
 
-10. Keep a payment spanning pilot and non-pilot charges wholly in the existing process. Block related live changes until reconciled.  
-   **Why** Two systems must not own one transfer.
+10. Start checkout only on confirmed terms. Reuse an open invoice per obligation. For pending or unknown outcomes restore B04 under the same reference. Offer retry only after definitive failure or verified cancellation.  
+   **Why** Closing the browser does not cancel a charge.
 
-11. Reconcile counted cash and verified transfers daily. Record unmatched money, arrears and confirmed losses separately.  
-   **Why** A late payment does not establish revenue loss.
+11. On posted registration offer account setup or existing sign-in and a receipt. On first membership apply activation, card issuance and any placement task. Preserve these results if email fails.  
+   **Why** Registration and membership fund different outcomes.
 
-12. Use a linked correction approved by a second authorised person. Recompute the affected balance and show unapplied funds to finance. Preserve the original receipt, visits and unaffected sibling coverage.  
+12. Require an evidenced F06 proposal and independent D03 decision for a linked correction. Preserve the original, visits and unaffected siblings. No routine refunds. Investigate duplicate charges separately.  
    **Why** A reversal must leave the money traceable.
 
 13. Return the stored attempt, verification, allocation and unmatched states separately in T03. Include permitted invoice splits and receipt references. Never contact Paystack or certify funds from a lookup.  

@@ -6,7 +6,7 @@ globs: "**/*.tsx, **/*.css"
 
 # Visible interaction states
 
-FFA_PRD_v4.1.md | Sections 6, 8, 12 and Appendix A
+FFA_PRD_v4.2.md | Sections 3, 4, 8, 12, 13 and 15 plus Appendices C and D
 
 1. Clear the current detail view when the selected record changes. Ignore responses for an earlier selection.  
    **Why** A late response can show details for the wrong child.
@@ -17,7 +17,7 @@ FFA_PRD_v4.1.md | Sections 6, 8, 12 and Appendix A
 3. Show the decision and next action. On timeout show Outcome unknown, keep the original reference and offer status lookup or supervised fallback. Block a fresh key for the pending attempt.  
    **Why** A second submission can make the original event harder to reconcile.
 
-4. On payment previews show the payer, affected children, invoices, dates, total and difference. Disable confirmation for stale or unbalanced previews.  
+4. Preview authorised children or registration references, charges, dates, totals and consequences. Disable stale or unbalanced confirmation.  
    **Why** The operator must see exactly what the payment would cover.
 
 5. Show pending, failed and confirmed states separately. Show a final receipt reference only for a confirmed posting.  
@@ -35,17 +35,32 @@ FFA_PRD_v4.1.md | Sections 6, 8, 12 and Appendix A
 9. When a protected field is hidden, omit it from tooltips, summaries and confirmation text too. Use only the fields returned for this view.  
    **Why** A secondary label can expose a balance that the main screen hides.
 
-10. Provide Home, About, Programmes, Coaches, Facilities, FAQs and Contact on mobile and desktop. Keep Enquire, Sign in and footer contact and privacy links reachable.  
+10. Use W01 to W10 and A01. Keep the fixed header, accessible mobile menu, logo and Register your kid action. Show My dashboard for signed-in users. Follow J01 for approved copy, one Programmes page and contact paths.  
    **Why** Families need a complete route from discovery to contact.
 
 11. Show approved programme routes and effective fees or a contact option. Keep unpublished profiles, live capacity, child details and unverified claims out of public copy and metadata.  
    **Why** Visitors may act on a price or schedule they see.
 
-12. Show a short privacy notice with FR-003. Keep safe values on validation errors. Distinguish submitting, retry and generic acknowledgement. Keep personal data out of URLs.  
+12. Give W08 a short privacy notice. Prefill verified guardian fields. Retain safe values for this session only. Clear on completion or logout. W09 explains the follow-up and W10 shows the authorised next step.  
    **Why** A family can recover from a lost response without exposing private details.
 
-13. Separate My requests from Awaiting my review. Display the requester, exact change, target, recipient list, message, Lagos expiry and existing visits in the authorised review view. Provide Approve and Reject with a rejection reason.  
+13. Separate My requests from Awaiting my review. Show J15 previews with masked recipients, impact, requester, expiry and applicable visits. Offer approval, reasoned rejection or return. Keep decisions distinct from execution.  
    **Why** Reviewers need the actual consequences before deciding.
 
 14. Display decision, execution and delivery separately. On interrupted confirmation, offer a status lookup with the same proposal ID.  
    **Why** Approval alone does not establish delivery.
+
+15. Use docs/design/design-system.md and generated semantic and component tokens. Preserve Plus Jakarta Sans, Light, Dark, System and reduced motion. Never edit generated CSS by hand.  
+   **Why** Raw styles can break theme and typography consistency.
+
+16. Apply J04 per child. Keep receipts, plan exploration, help and Ask FFA available after verified setup. Explain locked features and show the relevant next step. Never redirect a paid player awaiting placement to payment.  
+   **Why** Different siblings may have different rights.
+
+17. Use Appendix C for entry and return paths. Restore authorised filters, scroll, selected child and focus. After interruption resume a safe draft or status view without replaying a write. Route handoffs to the recipient queue while keeping the actor in their own workspace.  
+   **Why** A handoff must not navigate a user into another role.
+
+18. Use section 15 for P2 fallbacks. Hide unavailable actions. Keep Q169 order and Q205 mobile navigation provisional. Support narrow widths and zoom without losing controls.  
+   **Why** An optional feature must not create a dead end.
+
+19. Apply J13 to referrals and support. Show the reference and working return path even before threads ship. When enabled, allow reopening within seven days of resolution, then offer a new case.  
+   **Why** A family must be able to follow up without losing context.

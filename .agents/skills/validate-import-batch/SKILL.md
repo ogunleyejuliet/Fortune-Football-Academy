@@ -9,11 +9,11 @@ description: "Assess an initial or corrected FFA historical import or synthetic 
 
 3. For a correction, match rows to the prior export by stable key. Count added, removed, changed and unchanged rows. List ambiguous matches separately. Link earlier issues to their current rows and mark resolved or recurring issues.
 
-4. Build a guardian and player index. Join enrolments, memberships and training groups. Report unmatched references and conflicting assignments with file, sheet and row numbers. Follow `.agents/rules/membership-rules.md`.
+4. Build a guardian and player index. Map temporary registration references to conversions. Join enrolments, memberships, placement tasks and dated assignments. Separate paid players awaiting placement from broken references. Report unmatched references and conflicting assignments with file, sheet and row numbers. Follow `.agents/rules/membership-rules.md`.
 
-5. Match cards and visits to players. Link visits to sessions and assigned groups. Identify ambiguous card histories and events with no matching session. Follow `.agents/rules/attendance-rules.md`.
+5. Group card histories by player and medium. Join movements to visits, sessions and assigned groups. Compare attendance, confirmed absences, cancelled sessions and grace reversals against J10 in `docs/design/user-flows.md`. Identify ambiguous card histories and events with no matching session. Follow `.agents/rules/attendance-rules.md`.
 
-6. Trace orders to invoices, attempts, payments and allocations using the supplied references. Compare opening balances by player and currency against the finance summary at the cutoff. Reconcile later transactions separately. Follow `.agents/rules/payment-rules.md`.
+6. Trace orders to invoices, attempts, payments and allocations using the supplied references. For a demonstration batch, count distinct guardian customers and distinct purchases or renewals separately from attempts. Compare opening balances by player and currency against the finance summary at the cutoff. Set aside post-cutoff events. Pass disputed payment references to `reconcile-payment-discrepancies`. Follow `.agents/rules/payment-rules.md`.
 
 7. Count each input row once as clear or flagged. Compare their sum with the source count. Compare monetary controls by sheet and currency before combining related rows. Show the difference for each control and list missing totals.
 

@@ -5,39 +5,39 @@ description: "Use for T02 rosters, T08 cancellations, session eligibility, cards
 
 # Training access, visits and safe departure
 
-FFA_PRD_v4.1.md | Sections 4, 6, 7, 15, 16, 17
+FFA_PRD_v4.2.md | Sections 4, 6, 7, 15, 16, 17
 
-1. Record primary and backup acknowledgements and the escalation route. If cover fails, pause new digital check-ins and invoke the supervised fallback. Require lead confirmation before resuming.  
+1. Confirm lead, backup and escalation cover. Pause digital check-in if cover or verification fails. Use supervised fallback. Resume after reconciliation and recorded lead confirmation in R01.  
    **Why** Reception needs an escalation route for the entire shift.
 
-2. Resolve a valid personal card or verified spare. Check the assigned session, weekday, open status, coverage and overdue obligations for that player. Never substitute a day because a group has space.  
+2. Resolve a unique eligible session or ask reception to choose among valid matches. Check identity, assignment, weekday, session state, coverage or grace. Allow entry from one hour before training until session end. Deny confirmed wrong-day entry. Refer missing assignment or uncertain evidence to staff.  
    **Why** Payment alone cannot establish today's training rights.
 
 3. Use a spare card only for a verified player and the current visit. Record the operator and reason. Apply the ordinary entry checks.  
    **Why** A shared card must not carry one child's identity to the next scan.
 
-4. Require the approved replacement payment before issuing a replacement. Revoke the old card without changing visit or grace history.  
-   **Why** A lost card must not reset training rights.
+4. Issue separately revocable digital and printable QR credentials on first verified membership. Use opaque identifiers. Revoke the lost credential on a G13 or R04 report. Rotate any shared compromised identifier. No replacement charge. Confirm reprint policy before promising a copy.  
+   **Why** A lost card must not change coverage, visits or grace.
 
-5. Apply D03 after expiry or a missed instalment. Refer exhausted allowances to administration. When the rule or evidence is missing, request review without automatic admission, refusal or deduction.  
-   **Why** An unknown allowance is not an exhausted one.
+5. After expiry count the next three assigned non-cancelled sessions. Consume one on first admitted entry or confirmed absence at close. Reconcile disputed evidence before counting a miss. Deny further training once exhausted.  
+   **Why** Missed sessions consume grace but do not prove attendance.
 
-6. No grace before activation or for a future charge. Keep overlapping obligations in the existing episode. Refer unresolved overlap rules for review. Close the episode only after all triggers are resolved.  
-   **Why** An extra invoice cannot create extra training rights.
+6. Never create grace before activation, without an assignment or for a future charge. Refer overdue TDP instalments and overlapping obligations to review under decision D03.  
+   **Why** The monthly expiry rule cannot settle an unresolved instalment policy.
 
-7. Record refusals separately. Accept at most one visit per player and session. Replays consume no grace and never switch direction. Refer re-entry after checkout to D06.  
-   **Why** A repeated tap cannot prove another visit.
+7. Keep check-in and checkout modes explicit. Separate refusals from attendance. After a matched exit allow eligible re-entry during the same session. Preserve every real movement under one attendance and one possible grace use.  
+   **Why** A repeated scan and a genuine re-entry have different effects.
 
-8. Apply FR-014 at the approved effective time. Refresh the roster, stop new entries and prevent grace use. Preserve visits and allow departure.  
-   **Why** Cancellation cannot erase a player's presence.
+8. On effective cancellation stop entry, refresh the roster, preserve visits and exits, and reverse any incorrect grace use.  
+   **Why** A cancelled session cannot consume a training entitlement.
 
-9. Close only a matched open visit. Refer ambiguous exits to staff. Never invent a departure time. Never let billing block physical departure.  
+9. Match a real departure to an open movement. Preserve the first recorded exit on replay. Refer missing or ambiguous evidence to R05. Never invent a time or prevent physical departure.  
    **Why** A missing scan is not proof that a child left.
 
 10. Treat authorised collection separately from exit. Follow D14 for disputes and emergencies.  
    **Why** A QR scan does not identify the collecting adult.
 
-11. Record the numbered fallback reference, operator, player evidence, session, direction and observed time. Match existing events before posting. If identity or ordering is uncertain, preserve evidence and escalate without another debit or alert.  
+11. Record fallback number, operator, player evidence, session, direction and observed time. R06 reconciles events in observed order against evidence available then. Send uncertain matches to H16 without duplicate messages or debits.  
    **Why** Backdated payments can change what today's register appears to show.
 
 12. For T02 distinguish expected, checked-in, checked-out and unresolved visits for today's session. Include the last refresh time. Never infer absence from an empty register.  
@@ -45,3 +45,6 @@ FFA_PRD_v4.1.md | Sections 4, 6, 7, 15, 16, 17
 
 13. Serialise cancellation with entry. Recheck the session and affected roster. Require additional staff review when entries exist. Preserve the reason and effective time.  
    **Why** A player can arrive between the original preview and confirmation.
+
+14. Limit card content to photo, name, player ID, brand, opaque QR and verified academy contact. Exclude health, billing, guardian and changeable plan information.  
+   **Why** A printed card can be seen by strangers.
