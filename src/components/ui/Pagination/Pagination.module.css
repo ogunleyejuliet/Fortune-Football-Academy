@@ -1,0 +1,29 @@
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-8);
+}
+
+.page {
+  min-width: var(--spacing-44);
+  min-height: var(--spacing-44);
+  padding: var(--spacing-8) var(--spacing-12);
+  border: var(--border-width-1) solid var(--color-outline-variant);
+  border-radius: var(--navigation-radius);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--navigation-item-font-family);
+  font-size: var(--navigation-item-font-size);
+  cursor: pointer;
+}
+
+.active {
+  background-color: var(--navigation-active-background);
+  color: var(--navigation-active-foreground);
+  border-color: var(--navigation-indicator);
+}
+
+.page:focus-visible {
+  outline: var(--navigation-border-width-focus-ring) solid var(--navigation-focus-ring);
+}

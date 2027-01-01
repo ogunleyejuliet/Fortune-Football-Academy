@@ -1,0 +1,31 @@
+.card {
+  background-color: var(--cards-default-background);
+  color: var(--cards-default-foreground);
+  border: var(--cards-border-width-outline) solid var(--cards-border);
+  border-radius: var(--cards-radius);
+  padding: var(--cards-spacing-padding);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cards-spacing-content-gap);
+  transition:
+    background-color var(--cards-motion-duration) var(--cards-motion-easing),
+    box-shadow var(--cards-motion-duration) var(--cards-motion-easing);
+}
+
+.raised {
+  box-shadow: var(--cards-elevation-raised);
+}
+
+.floating {
+  box-shadow: var(--cards-elevation-floating);
+}
+
+.selected {
+  background-color: var(--cards-selected-background);
+  color: var(--cards-selected-foreground);
+}
+
+.interactive:hover {
+  background-color: var(--cards-hover-background);
+  color: var(--cards-hover-foreground);
+}

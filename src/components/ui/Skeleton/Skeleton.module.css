@@ -1,0 +1,9 @@
+.skeleton {
+  display: block;
+  background-color: var(--color-surface-container-high);
+  border-radius: var(--radius-small);
+}
+
+.pill {
+  border-radius: var(--radius-pill);
+}

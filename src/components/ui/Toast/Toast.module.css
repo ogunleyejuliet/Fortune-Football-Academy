@@ -1,0 +1,25 @@
+.toast {
+  max-width: 26rem;
+  padding: var(--feedback-spacing-padding);
+  background-color: var(--feedback-toast-background);
+  color: var(--feedback-toast-foreground);
+  border-radius: var(--feedback-radius);
+  box-shadow: var(--feedback-elevation-toast);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+}
+
+.title {
+  margin: var(--spacing-0);
+  font-family: var(--feedback-title-font-family);
+  font-size: var(--feedback-title-font-size);
+  font-weight: var(--feedback-title-font-weight);
+}
+
+.description {
+  margin: var(--spacing-0);
+  font-family: var(--feedback-toast-description-font-family);
+  font-size: var(--feedback-toast-description-font-size);
+}

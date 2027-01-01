@@ -1,0 +1,65 @@
+.alert {
+  padding: var(--feedback-spacing-padding);
+  border-radius: var(--feedback-radius);
+  border: var(--feedback-border-width-outline) solid var(--color-outline-variant);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--feedback-spacing-action-gap);
+}
+
+.left {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--feedback-spacing-icon-gap);
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: var(--spacing-4);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.title {
+  margin: var(--spacing-0);
+  font-family: var(--feedback-title-font-family);
+  font-size: var(--feedback-title-font-size);
+  font-weight: var(--feedback-title-font-weight);
+}
+
+.message {
+  margin: var(--spacing-0);
+  font-family: var(--feedback-message-font-family);
+  font-size: var(--feedback-message-font-size);
+  line-height: var(--feedback-message-line-height);
+}
+
+.info {
+  background-color: var(--feedback-info-background);
+  color: var(--feedback-info-foreground);
+}
+
+.success {
+  background-color: var(--feedback-success-background);
+  color: var(--feedback-success-foreground);
+}
+
+.warning {
+  background-color: var(--feedback-warning-background);
+  color: var(--feedback-warning-foreground);
+}
+
+.error {
+  background-color: var(--feedback-error-background);
+  color: var(--feedback-error-foreground);
+}
+
+.neutral {
+  background-color: var(--feedback-neutral-background);
+  color: var(--feedback-neutral-foreground);
+}

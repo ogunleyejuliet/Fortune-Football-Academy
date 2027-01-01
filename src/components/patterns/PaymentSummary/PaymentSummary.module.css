@@ -1,0 +1,50 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-wrap: wrap;
+}
+
+.title {
+  font-family: var(--type-heading-sm-font-family);
+  font-size: var(--type-heading-sm-font-size);
+  font-weight: var(--type-heading-sm-font-weight);
+  line-height: var(--type-heading-sm-line-height);
+}
+
+.payer {
+  color: var(--color-on-surface-variant);
+  font-family: var(--type-body-sm-font-family);
+  font-size: var(--type-body-sm-font-size);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.future {
+  font-family: var(--type-caption-font-family);
+  font-size: var(--type-caption-font-size);
+  color: var(--color-on-surface-variant);
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.totalValue {
+  font-family: var(--type-heading-sm-font-family);
+  font-size: var(--type-heading-sm-font-size);
+  font-weight: var(--type-heading-sm-font-weight);
+}

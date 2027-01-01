@@ -1,0 +1,55 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.item {
+  background-color: var(--cards-default-background);
+  border: var(--cards-border-width-outline) solid var(--cards-border);
+  border-radius: var(--cards-radius);
+  overflow: hidden;
+}
+
+.header {
+  margin: var(--spacing-0);
+}
+
+.trigger {
+  width: 100%;
+  min-height: var(--spacing-48);
+  padding: var(--spacing-12) var(--spacing-16);
+  border: none;
+  background: transparent;
+  color: var(--cards-default-foreground);
+  font-family: var(--type-label-lg-font-family);
+  font-size: var(--type-label-lg-font-size);
+  font-weight: var(--type-label-lg-font-weight);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  text-align: left;
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  outline: var(--cards-border-width-focus-ring) solid var(--cards-focus-ring);
+}
+
+.chevron {
+  transition: transform var(--cards-motion-duration) var(--cards-motion-easing);
+  flex-shrink: 0;
+}
+
+.trigger[data-state="open"] .chevron {
+  transform: rotate(180deg);
+}
+
+.content {
+  padding: var(--spacing-0) var(--spacing-16) var(--spacing-16);
+  color: var(--color-on-surface-variant);
+  font-family: var(--cards-body-font-family);
+  font-size: var(--cards-body-font-size);
+  line-height: var(--cards-body-line-height);
+}
