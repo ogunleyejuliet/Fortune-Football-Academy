@@ -1,5 +1,6 @@
 import {generate} from './tokens.mjs';
-import {readFileSync, writeFileSync, mkdtempSync, mkdirSync, cpSync, rmSync} from 'node:fs';
+import {readFileSync, writeFileSync, mkdtempSync, mkdirSync, cpSync, rmSync, readdirSync, statSync, existsSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -64,5 +65,71 @@ for (const [,name] of ui.matchAll(/var\(--([\w-]+)\)/g)) {
 for (const [,name] of css.matchAll(/--(color-[\w-]+): /g)) {
   assert(!css.includes('--'+name+': #'),'Flattened colour '+name);
 }
-console.log('Style references verified.');
+
+function walkFiles(dir, suffix) {
+  if (!existsSync(dir)) return [];
+  const results = [];
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) results.push(...walkFiles(full, suffix));
+    else if (entry.endsWith(suffix)) results.push(full);
+  }
+  return results;
+}
+
+function checkStyleText(content, label) {
+  assert.doesNotMatch(content, /#[0-9a-f]{3,8}\b|(?:rgba?|hsla?|oklch)\(/i, 'Raw colour in ' + label);
+  for (const [, name] of content.matchAll(/var\(--([\w-]+)\)/g)) {
+    if (name.startsWith('radix-')) continue;
+    assert(css.includes('--' + name + ': '), 'Missing variable --' + name + ' in ' + label);
+    assert(
+      !/^(?:key-|[a-z-]+-\d+$)/.test(name) || name.startsWith('spacing-') || name.startsWith('border-width-'),
+      'Direct primitive colour in ' + label + ': --' + name,
+    );
+  }
+}
+
+function checkTsxInlineStyles(content, label) {
+  for (const [, block] of content.matchAll(/style=\{\{([\s\S]*?)\}\}/g)) {
+    checkStyleText(block, label);
+    assert.doesNotMatch(
+      block,
+      /\b(fontSize|fontWeight|lineHeight|letterSpacing|borderRadius|boxShadow)\s*:\s*(?:\d+|['"][^'"v][^'"]*['"])/,
+      'Hardcoded design token value in ' + label + ': ' + block.trim(),
+    );
+  }
+}
+
+const componentsDir = fileURLToPath(new URL('src/components', base));
+const moduleCssFiles = walkFiles(componentsDir, '.module.css');
+for (const file of moduleCssFiles) {
+  checkStyleText(readFileSync(file, 'utf8'), file);
+}
+
+const componentTsxFiles = walkFiles(componentsDir, '.tsx').filter(
+  (f) => !f.endsWith('.stories.tsx') && !f.endsWith('.test.tsx'),
+);
+for (const file of componentTsxFiles) {
+  checkTsxInlineStyles(readFileSync(file, 'utf8'), file);
+}
+
+// Regression fixtures proving the TSX inline-style checker detects violations and permits dynamic runtime layout values.
+assert.throws(
+  () => checkTsxInlineStyles('<div style={{ fontWeight: 700 }}>Price</div>', 'fixture-programme-card'),
+  /Hardcoded design token value/,
+);
+assert.throws(
+  () => checkTsxInlineStyles('<div style={{ color: "#10285C" }}>Brand</div>', 'fixture-raw-hex'),
+  /Raw colour/,
+);
+checkTsxInlineStyles('<div style={{ width: `${percent}%` }} />', 'fixture-progressbar');
+checkTsxInlineStyles('<span style={{ width, height }} />', 'fixture-skeleton');
+
+console.log(
+  'Style references verified (' +
+    moduleCssFiles.length +
+    ' CSS modules, ' +
+    componentTsxFiles.length +
+    ' component TSX files checked).',
+);
 
