@@ -1,0 +1,28 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--type-label-md-font-family);
+  font-size: var(--type-label-md-font-size);
+  color: var(--color-on-surface);
+}
+
+.track {
+  width: 100%;
+  height: var(--spacing-8);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-container-highest);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  transition: width var(--cards-motion-duration) var(--cards-motion-easing);
+}

@@ -1,0 +1,40 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--inputs-spacing-label-gap);
+  width: 100%;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  color: var(--inputs-default-foreground);
+  font-family: var(--inputs-label-font-family);
+  font-size: var(--inputs-label-font-size);
+  font-weight: var(--inputs-label-font-weight);
+  line-height: var(--inputs-label-line-height);
+  letter-spacing: var(--inputs-label-letter-spacing);
+}
+
+.required {
+  color: var(--color-error);
+}
+
+.helper {
+  margin: var(--spacing-0);
+  color: var(--color-on-surface-variant);
+  font-family: var(--inputs-helper-font-family);
+  font-size: var(--inputs-helper-font-size);
+  font-weight: var(--inputs-helper-font-weight);
+  line-height: var(--inputs-helper-line-height);
+}
+
+.error {
+  margin: var(--spacing-0);
+  color: var(--color-error);
+  font-family: var(--inputs-helper-font-family);
+  font-size: var(--inputs-helper-font-size);
+  font-weight: var(--inputs-helper-font-weight);
+  line-height: var(--inputs-helper-line-height);
+}

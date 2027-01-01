@@ -1,0 +1,36 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  font-family: var(--type-label-md-font-family);
+  font-weight: var(--type-label-md-font-weight);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sm {
+  width: var(--spacing-32);
+  height: var(--spacing-32);
+  font-size: var(--type-label-sm-font-size);
+}
+
+.md {
+  width: var(--spacing-40);
+  height: var(--spacing-40);
+  font-size: var(--type-label-md-font-size);
+}
+
+.lg {
+  width: var(--spacing-56);
+  height: var(--spacing-56);
+  font-size: var(--type-label-lg-font-size);
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

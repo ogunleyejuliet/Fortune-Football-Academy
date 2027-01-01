@@ -1,0 +1,13 @@
+.horizontal {
+  border: none;
+  border-top: var(--border-width-1) solid var(--color-outline-variant);
+  margin: var(--spacing-0);
+  width: 100%;
+}
+
+.vertical {
+  border: none;
+  border-left: var(--border-width-1) solid var(--color-outline-variant);
+  margin: var(--spacing-0);
+  align-self: stretch;
+}

@@ -1,0 +1,48 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-8);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-12);
+  padding: var(--spacing-12);
+  background-color: var(--inputs-default-background);
+  border: var(--inputs-border-width-outline) dashed var(--inputs-default-border);
+  border-radius: var(--inputs-radius);
+}
+
+.invalid {
+  border-color: var(--inputs-invalid-border);
+  background-color: var(--inputs-invalid-background);
+}
+
+.hiddenInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.fileName {
+  flex: 1 1 160px;
+  color: var(--color-on-surface);
+  font-family: var(--type-body-sm-font-family);
+  font-size: var(--type-body-sm-font-size);
+  overflow-wrap: anywhere;
+}
+
+.status {
+  margin: var(--spacing-0);
+  font-size: var(--type-body-sm-font-size);
+  color: var(--color-on-surface-variant);
+}
+
+.failedText {
+  color: var(--color-error);
+}

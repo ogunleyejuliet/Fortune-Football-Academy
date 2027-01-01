@@ -1,0 +1,71 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  width: 100%;
+  min-height: var(--inputs-spacing-min-height);
+  padding: var(--inputs-spacing-padding-block) var(--inputs-spacing-padding-inline);
+  background-color: var(--inputs-default-background);
+  color: var(--inputs-default-foreground);
+  border: var(--inputs-border-width-outline) solid var(--inputs-default-border);
+  border-radius: var(--inputs-radius);
+  font-family: var(--inputs-value-font-family);
+  font-size: var(--inputs-value-font-size);
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  border-color: var(--inputs-focused-border);
+  outline: var(--inputs-border-width-focus-ring) solid var(--color-primary);
+}
+
+.trigger[data-placeholder] {
+  color: var(--inputs-default-placeholder);
+}
+
+.invalid {
+  background-color: var(--inputs-invalid-background);
+  border-color: var(--inputs-invalid-border);
+}
+
+.trigger:disabled {
+  background-color: var(--inputs-disabled-background);
+  color: var(--inputs-disabled-foreground);
+  border-color: var(--color-outline-variant);
+  cursor: not-allowed;
+}
+
+.content {
+  z-index: 50;
+  min-width: var(--radix-select-trigger-width);
+  background-color: var(--inputs-dropdown-background);
+  color: var(--inputs-dropdown-foreground);
+  border: var(--inputs-border-width-outline) solid var(--color-outline-variant);
+  border-radius: var(--inputs-radius);
+  box-shadow: var(--inputs-elevation-dropdown);
+  overflow: hidden;
+}
+
+.viewport {
+  padding: var(--spacing-4);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  min-height: var(--spacing-40);
+  padding: var(--spacing-8) var(--spacing-12);
+  border-radius: var(--radius-small);
+  font-family: var(--inputs-value-font-family);
+  font-size: var(--inputs-value-font-size);
+  cursor: pointer;
+  outline: none;
+}
+
+.item[data-highlighted] {
+  background-color: var(--inputs-selected-background);
+  color: var(--inputs-selected-foreground);
+}

@@ -1,0 +1,18 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-8);
+  flex-wrap: wrap;
+}
+
+.timestamp {
+  font-family: var(--type-caption-font-family);
+  font-size: var(--type-caption-font-size);
+  color: var(--color-on-surface-variant);
+}
+
+.title {
+  font-family: var(--type-body-md-font-family);
+  font-size: var(--type-body-md-font-size);
+}

@@ -1,0 +1,45 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background-color: var(--feedback-scrim);
+  opacity: var(--navigation-opacity-drawer-scrim);
+}
+
+.content {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  z-index: 50;
+  width: min(85vw, 22rem);
+  padding: var(--spacing-20);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  box-shadow: var(--navigation-elevation-drawer);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-16);
+  overflow-y: auto;
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+}
+
+.title {
+  margin: var(--spacing-0);
+  font-family: var(--type-heading-sm-font-family);
+  font-size: var(--type-heading-sm-font-size);
+  font-weight: var(--type-heading-sm-font-weight);
+}

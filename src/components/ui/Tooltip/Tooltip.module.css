@@ -1,0 +1,10 @@
+.content {
+  z-index: 50;
+  padding: var(--spacing-4) var(--spacing-8);
+  border-radius: var(--radius-small);
+  background-color: var(--color-inverse-surface);
+  color: var(--color-inverse-on-surface);
+  font-family: var(--type-caption-font-family);
+  font-size: var(--type-caption-font-size);
+  box-shadow: var(--ffa-medium-shadow);
+}

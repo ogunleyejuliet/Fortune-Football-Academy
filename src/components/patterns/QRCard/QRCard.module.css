@@ -1,0 +1,41 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-12);
+  flex-wrap: wrap;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.name {
+  display: block;
+  font-family: var(--type-heading-sm-font-family);
+  font-size: var(--type-heading-sm-font-size);
+  font-weight: var(--type-heading-sm-font-weight);
+}
+
+.meta {
+  color: var(--color-on-surface-variant);
+  font-family: var(--type-body-sm-font-family);
+  font-size: var(--type-body-sm-font-size);
+}
+
+.qrBox {
+  padding: var(--spacing-16);
+  border-radius: var(--radius-small);
+  background-color: var(--color-surface-container);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-12);
+}
+
+.qrCaption {
+  font-family: var(--type-body-sm-font-family);
+  font-size: var(--type-body-sm-font-size);
+  color: var(--color-on-surface-variant);
+}

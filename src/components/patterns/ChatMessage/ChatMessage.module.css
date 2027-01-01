@@ -1,0 +1,20 @@
+.assistant {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+.guardian {
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--type-caption-font-family);
+  font-size: var(--type-caption-font-size);
+}
+
+.message {
+  margin: var(--spacing-0);
+}
