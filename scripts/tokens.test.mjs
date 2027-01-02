@@ -77,10 +77,40 @@ function walkFiles(dir, suffix) {
   return results;
 }
 
+const publicDir = fileURLToPath(new URL('src/app/(public)', base));
+const publicThemePath = join(publicDir, 'public-theme.module.css');
+const publicThemeCss = readFileSync(publicThemePath, 'utf8');
+
+// Exempt only the exact approved declarations, only in the public shell.
+const brandValues = new Map([
+  ['navy', 'var(--primary-40)'], ['yellow', 'var(--key-tertiary)'],
+  ['sky', 'var(--secondary-40)'], ['white', 'var(--primary-100)'],
+  ['midnight', '#07152f'], ['kit-bg', '#e2e2e7'], ['guide-bg', '#f7faff'],
+  ['divider', '#10285c1f'], ['divider-dark', '#ffffff55'],
+]);
+
+function checkModule(text, file) {
+  if (file === publicThemePath) {
+    text = text.replace(/\.ffaPublicShell\s*\{[^{}]*\}/, (shell) =>
+      shell.replace(/--ffa-mkt-([\w-]+)\s*:\s*([^;]+);/g, (declaration, key, value) => {
+        if (!brandValues.has(key)) return declaration;
+        assert.equal(value.trim(), brandValues.get(key), 'Unexpected marketing colour: ' + key);
+        return '';
+      }),
+    );
+  }
+  checkStyleText(text, file);
+}
+
 function checkStyleText(content, label) {
   assert.doesNotMatch(content, /#[0-9a-f]{3,8}\b|(?:rgba?|hsla?|oklch)\(/i, 'Raw colour in ' + label);
   for (const [, name] of content.matchAll(/var\(--([\w-]+)\)/g)) {
     if (name.startsWith('radix-')) continue;
+    if (content.includes('--' + name + ':')) continue;
+    if (name.startsWith('ffa-mkt-')) {
+      assert(publicThemeCss.includes('--' + name + ': '), 'Missing marketing variable --' + name + ' in ' + label);
+      continue;
+    }
     assert(css.includes('--' + name + ': '), 'Missing variable --' + name + ' in ' + label);
     assert(
       !/^(?:key-|[a-z-]+-\d+$)/.test(name) || name.startsWith('spacing-') || name.startsWith('border-width-'),
@@ -101,17 +131,23 @@ function checkTsxInlineStyles(content, label) {
 }
 
 const componentsDir = fileURLToPath(new URL('src/components', base));
-const moduleCssFiles = walkFiles(componentsDir, '.module.css');
+const styleRoots = [componentsDir, publicDir];
+const moduleCssFiles = styleRoots.flatMap((dir) => walkFiles(dir, '.module.css'));
 for (const file of moduleCssFiles) {
-  checkStyleText(readFileSync(file, 'utf8'), file);
+  checkModule(readFileSync(file, 'utf8'), file);
 }
 
-const componentTsxFiles = walkFiles(componentsDir, '.tsx').filter(
+const tsxFiles = styleRoots.flatMap((dir) => walkFiles(dir, '.tsx')).filter(
   (f) => !f.endsWith('.stories.tsx') && !f.endsWith('.test.tsx'),
 );
-for (const file of componentTsxFiles) {
+for (const file of tsxFiles) {
   checkTsxInlineStyles(readFileSync(file, 'utf8'), file);
 }
+
+assert.throws(() => checkModule('.hero { color: #07152f; }', 'public-page'), /Raw colour/);
+assert.throws(() => checkModule('.hero { color: var(--primary-40); }', 'public-page'), /Direct primitive/);
+assert.throws(() => checkModule(publicThemeCss + '.hero { color: #abcdef; }', publicThemePath), /Raw colour/);
+assert.throws(() => checkModule('.hero { color: var(--ffa-mkt-missing); }', 'public-page'), /Missing marketing/);
 
 // Regression fixtures proving the TSX inline-style checker detects violations and permits dynamic runtime layout values.
 assert.throws(
@@ -129,7 +165,7 @@ console.log(
   'Style references verified (' +
     moduleCssFiles.length +
     ' CSS modules, ' +
-    componentTsxFiles.length +
-    ' component TSX files checked).',
+    tsxFiles.length +
+    ' component and public TSX files checked).',
 );
 

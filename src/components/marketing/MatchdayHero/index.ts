@@ -1,0 +1,1 @@
+export { MatchdayHero } from "./MatchdayHero";

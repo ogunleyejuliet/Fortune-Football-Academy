@@ -1,0 +1,142 @@
+.kits {
+  padding: max(32px, 5vw) 0 32px;
+  background-color: var(--ffa-mkt-kit-bg);
+  overflow: hidden;
+}
+
+.row {
+  padding: 0 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(46px, 5vw, 88px);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.btn {
+  border: none;
+  background: none;
+  color: var(--ffa-mkt-navy);
+  padding: 13px 16px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn[aria-pressed="true"],
+.btn:hover {
+  background-color: var(--ffa-mkt-navy);
+  color: var(--ffa-mkt-white);
+  clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+}
+
+.btn:focus-visible {
+  outline: var(--border-width-3) solid var(--ffa-mkt-navy);
+  outline-offset: 2px;
+}
+
+.rail {
+  --w: min(28vw, 33vh, 360px);
+  display: flex;
+  gap: 3vw;
+  padding: 0 calc((100% - var(--w)) / 2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+  align-items: center;
+  overscroll-behavior-x: contain;
+  margin: 20px 0 8px;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.rail:focus-visible {
+  outline: var(--border-width-3) solid var(--ffa-mkt-navy);
+  outline-offset: -4px;
+}
+
+.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.look {
+  flex: 0 0 var(--w);
+  scroll-snap-align: center;
+  position: relative;
+  text-align: center;
+}
+
+.pair {
+  background-image: url("/images/Six Nigerian football kits, one panoramic lineup.png");
+  background-repeat: no-repeat;
+  margin: auto;
+}
+
+.kitName {
+  display: block;
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--ffa-mkt-navy);
+}
+
+.caption {
+  padding: 0 6vw;
+  margin: 12px auto 16px;
+  max-width: 56ch;
+  text-align: center;
+  font-size: 17px;
+  color: var(--ffa-mkt-navy);
+}
+
+.track {
+  width: min(240px, 60vw);
+  height: 4px;
+  margin: 0 auto;
+  background-color: var(--ffa-mkt-divider);
+  overflow: hidden;
+}
+
+.thumb {
+  display: block;
+  width: calc(100% / 6);
+  height: 100%;
+  background-color: var(--ffa-mkt-navy);
+}
+
+@media (max-width: 800px) {
+  .heading { font-size: clamp(32px, 9vw, 46px); }
+  .buttons {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .btn {
+    padding: var(--spacing-8);
+    font-size: var(--type-label-md-font-size);
+  }
+  .rail {
+    --w: min(58vw, 290px);
+  }
+}
+
+@media (max-width: 400px) {
+  .buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

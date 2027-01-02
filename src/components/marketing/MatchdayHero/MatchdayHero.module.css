@@ -1,0 +1,229 @@
+.hero {
+  isolation: isolate;
+  position: relative;
+  background-color: var(--ffa-mkt-navy);
+  color: var(--ffa-mkt-white);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: max(560px, 47vw);
+}
+
+.photo {
+  position: absolute;
+  inset: 0 0 0 52%;
+  z-index: -3;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 37% 45%;
+  display: block;
+}
+
+.paper,
+.paperInner,
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.paper {
+  z-index: -2;
+  background-color: var(--ffa-mkt-white);
+  /* The torn edge crosses about 94.6% of this layer, giving a 55/45 split. */
+  width: 58.1%;
+}
+
+.paperInner {
+  background-color: var(--ffa-mkt-navy);
+}
+
+.grain {
+  width: 100%;
+  height: 100%;
+  opacity: 0.16;
+  z-index: -1;
+}
+
+.copy {
+  padding: 5vw 0 5vw 5vw;
+  width: 51%;
+}
+
+.meta {
+  color: var(--ffa-mkt-sky);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meta svg {
+  width: 19px;
+  height: 19px;
+  stroke: var(--ffa-mkt-yellow);
+  flex-shrink: 0;
+}
+
+.headline {
+  margin: 1.8vw 0 1.6vw;
+}
+
+.headline svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.supporting {
+  max-width: 33vw;
+  margin: 0 0 2vw;
+  color: var(--ffa-mkt-white);
+  font-size: clamp(17px, 1.35vw, 25px);
+  line-height: 1.48;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 25px;
+}
+
+.secondaryCta {
+  color: var(--ffa-mkt-white);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--ffa-mkt-divider-dark);
+  padding: 6px 0;
+}
+
+.secondaryCta:hover {
+  color: var(--ffa-mkt-yellow);
+}
+
+.play {
+  position: absolute;
+  width: 16%;
+  right: 1%;
+  bottom: 4%;
+  transform: rotate(-6deg);
+  pointer-events: none;
+}
+
+/* Keep both faces visible as the available width narrows. */
+@media (min-width: 801px) and (max-width: 1199px) {
+  .hero { min-height: 47vw; }
+  .copy { padding-block: 4vw; }
+  .supporting { max-width: 42vw; }
+  .actions { gap: var(--spacing-16); }
+}
+
+@media (max-width: 1050px) {
+  .copy {
+    padding-left: 4vw;
+  }
+  .photo img {
+    object-position: 37% center;
+  }
+  .actions {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .supporting {
+    max-width: 44vw;
+  }
+  .hero {
+    min-height: 47vw;
+  }
+}
+
+@media (max-width: 800px) {
+  .hero {
+    display: block;
+    min-height: 0;
+  }
+  .photo {
+    position: relative;
+    inset: auto;
+    height: min(66vw, 380px);
+  }
+  .photo img {
+    object-position: center;
+  }
+  .paper {
+    width: 100%;
+    top: calc(min(66vw, 380px) - 6vw);
+    height: 11vw;
+    transform: rotate(180deg);
+    background: none;
+    clip-path: none !important;
+  }
+  .paperInner {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 55%,
+      94% 52%,
+      86% 68%,
+      78% 58%,
+      68% 72%,
+      62% 70%,
+      52% 87%,
+      48% 75%,
+      34% 77%,
+      25% 62%,
+      18% 69%,
+      0 53%
+    ) !important;
+  }
+  .copy {
+    width: 100%;
+    padding: var(--spacing-24) 6vw var(--spacing-40);
+  }
+  .supporting {
+    max-width: 100%;
+    margin: 16px 0 22px;
+  }
+  .headline {
+    margin: 18px 0 0;
+    width: min(100%, 540px);
+  }
+  .meta {
+    font-size: 12px;
+  }
+  .play {
+    top: calc(min(66vw, 380px) - 28vw);
+    bottom: auto;
+    width: 32%;
+  }
+  .actions {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 460px) {
+  .meta {
+    font-size: clamp(10px, 3vw, 12px);
+    letter-spacing: 0.09em;
+  }
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-12);
+  }
+  .secondaryCta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
